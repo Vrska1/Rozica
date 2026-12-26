@@ -1,0 +1,121 @@
+<!doctype html><html lang="hr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ruža</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ffefe2;background:radial-gradient(ellipse at 50% 45%,#471126 0%,#1b0815 43%,#0a040d 84%);font-family:Georgia,serif;text-align:center}
+main{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100svh;min-height:530px;padding:4svh 0 5svh;overflow:hidden}
+i{position:absolute;background:#ffd396;border-radius:100%;box-shadow:0 0 7px #ffb264;z-index:-1;animation:glow var(--pulse) ease-in-out infinite alternate,drift var(--speed) ease-in-out infinite alternate;pointer-events:none}
+i.star{clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0}
+@keyframes glow{from{opacity:.2;scale:.63}to{opacity:1;scale:1.2}}
+@keyframes drift{
+  from{transform:translate(0,5svh) rotate(-15deg)}
+  50%{transform:translate(var(--dx),-2svh) rotate(15deg)}
+  to{transform:translate(0,-10svh) rotate(55deg)}
+}
+header{color:#eab984;display:flex;align-items:center;gap:14px;font-size:18px}header:before,header:after{content:'';width:62px;height:1px;background:linear-gradient(90deg,transparent,#eab984)}header:after{transform:rotate(180deg)}
+h1{font-size:min(12vw,8.5svh,92px);font-weight:400;font-style:italic;letter-spacing:-.05em;margin:0 0 .1em;line-height:1.16}
+#flower{min-height:0;width:98%;flex:1;overflow:visible;filter:drop-shadow(0 0 9px #fc174b33)}
+#flower{transform-origin:center;animation:bloom 1.5s ease-out}
+@keyframes bloom{from{opacity:0;transform:scale(.75)}}
+button{color:#ffdfbe;font:italic 20px Georgia,serif;display:flex;align-items:center;justify-content:center;gap:13px;border:1px solid #d59a73a8;border-radius:50px;background:#50182866;padding:14px 30px;cursor:pointer;margin-top:2svh;transition:.3s;z-index:2}
+button:hover{background:#73233c}dialog{border:1px solid #b07858;background:#fff2df;color:#581829;padding:40px 28px;width:min(90%,400px);border-radius:8px;font-size:21px;line-height:1.55;font-style:italic}dialog::backdrop{background:#100410bc;backdrop-filter:blur(7px)}dialog button{margin:25px auto 0;background:#631633;font-size:17px;padding:10px 24px}strong{font-size:32px;font-weight:400}
+dialog{max-height:92svh;overflow:auto;padding:clamp(18px,4svh,34px) 24px;font-size:clamp(17px,2.4svh,20px);line-height:1.42}
+dialog p{margin:.75em 0}
+dialog strong:last-of-type{display:block;font-size:1.09em;text-wrap:balance}
+main{isolation:isolate}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<main><header>♥</header><h1>Za tebe od mene</h1>
+<svg id="flower" viewBox="0 0 500 555" role="img" aria-label="Ruža od riječi Volim te na različitim jezicima"><defs>
+</defs></svg>
+<button onclick="letter.showModal()"><svg width="25" height="21" viewBox="0 0 26 21" fill="none" stroke="currentColor"><rect x="1" y="2" width="24" height="17" rx="2"/><path d="M2 3L13 12 24 3M2 18L10 10M24 18L16 10"/></svg>Otvori pismo</button></main>
+<dialog id="letter" aria-labelledby="greeting">
+<strong id="greeting">Draga Una,</strong>
+<p>htio sam ti pokloniti ružu koja traje duže od nekoliko dana,</p>
+<p>neku ružu koja traje viječno, ružu koja bi prestavljala moju ljubav prema tebi,</p>
+<p>pa samo da znaš do kad god traje ova ruža i ja ću bit tu za tebe.</p>
+<strong>svakim danom ruža će biti veća(ima limit) ♥</strong>
+<form method="dialog"><button>Natrag na ružu</button></form></dialog>
+<script>
+const main=document.querySelector('main')
+for(let j=0;j<125;j++){
+let i=document.createElement('i'),s=j%9?Math.random()*2+1:Math.random()*9+6
+if(s>4)i.className='star'
+i.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*110}%;width:${s}px;height:${s}px;
+ --pulse:${1.3+Math.random()*2.2}s;--speed:${7+Math.random()*10}s;--dx:${Math.random()*70-35}px;
+ animation-delay:-${Math.random()*6}s,-${Math.random()*30}s`
+main.prepend(i)}
+const phrases="Volim te|Je t’aime|Ti amo|Te amo|I love you|Ich liebe dich|Te iubesc|Seni seviyorum|Eu te amo|Ljubim te|Kocham cię|Jag älskar dig|Miluji tě|Σ’ αγαπώ|Szeretlek|Jeg elsker deg|Ik hou van je|Я тебе кохаю|Rakastan sinua|Jeg elsker dig|Обичам те|Mīlu tevi|Ma armastan sind|Aš tave myliu|Те сакам|Я тебя люблю|T’estimo|Ámote|Rwy’n dy garu|Ég elska þig|Ľúbim ťa|Maite zaitut|Të dua|Ninakupenda|Ek is lief vir jou|Ke a go rata|Mi amas vin|Te sakam|我爱你|愛してる|사랑해|Anh yêu em|Mahal kita|Aku cinta kamu|Aloha au iā ʻoe|Ndimakukonda|Ngiyakuthanda|Mo nifẹ rẹ|Aloha wau iā ʻoe|Es mīlu tevi|Te quiero|Ti tengu caru|Mi lobi yu|Ndiyakuthanda|Inħobbok|Tôi yêu em|Ndinokuda|Tá grá agam duit|Tha gaol agam ort|Me az kar|Kuv hlub koj|Ka aroha ahau ki a koe|Ez ji te hez dikim|T’aimi".split('|')
+let id=0,k=0
+function el(tag,attrs,parent=flower){let e=document.createElementNS(flower.namespaceURI,tag);for(let a in attrs)e.setAttribute(a,attrs[a]);parent.append(e);return e}
+function curve(a){return 'M'+a.slice(0,2)+' C'+a.slice(2)}
+
+// Rast počinje pri prvom posjetu u ovom pregledniku.
+const duration = 7 * 86400000
+const key = 'ruza-prvi-posjet'
+let start = Date.now()
+try {
+  const saved = Number(localStorage.getItem(key))
+  if (saved > 0) start = saved
+  else localStorage.setItem(key, String(start))
+} catch {}
+const defs=flower.querySelector('defs')
+const plant=el('g',{}), bloom=el('g',{})
+function grow(){
+  const age=Math.max(0,Math.min(1,(Date.now()-start)/duration))
+  const width=.68+.32*age, height=.83+.17*age, stem=.83+.17*age
+  const y=275-12*(1-age)
+  plant.setAttribute('transform','translate(250 '+y+') scale('+stem+') translate(-250 -275)')
+  bloom.setAttribute('transform','translate(250 '+y+') scale('+width+' '+height+') translate(-250 -275)')
+}
+grow()
+setInterval(grow,60000)
+document.addEventListener('visibilitychange',grow)
+const masks=[]
+function row(g,a,size,color,first,margin=0){
+  const p=el('path',{id:'p'+(++id),d:curve(a),fill:'none'},defs)
+  const length=p.getTotalLength()*(1-2*margin)
+  let str=first||phrases[k++%phrases.length]
+  while(str.length*size*.46<length-size*3){
+    str+='  '+(k%3===0?'Volim te':phrases[k%phrases.length]); k++
+  }
+  const t=el('text',{fill:color,'font-size':size,'font-style':'italic',
+    'font-weight':size>=12?600:400,textLength:length,lengthAdjust:'spacingAndGlyphs',style:'white-space:pre'},g)
+  el('textPath',{href:'#p'+id,startOffset:margin*100+'%'},t).textContent=str
+}
+function petal(a,b,n,green=false,first){
+  const layer=green?plant:bloom
+  const name='layer'+id
+  // Maske skrivaju riječi iza bližih latica. Vidljiv je samo tekst.
+  const shape=curve(a)+' L'+b.slice(6)+' C'+[b[4],b[5],b[2],b[3],b[0],b[1]]+'Z'
+  for(const m of masks){
+    el('path',{d:shape,fill:'black',stroke:'black','stroke-width':4},m)
+    el('path',{d:curve(a),fill:'none',stroke:'black','stroke-width':green?15:23},m)
+  }
+  const bounds={x:-20,y:-20,width:550,height:600}
+  const mask=el('mask',{id:name,maskUnits:'userSpaceOnUse',...bounds},defs)
+  el('rect',{...bounds,fill:'white'},mask)
+  masks.push(mask)
+  const g=el('g',{mask:'url(#'+name+')'},layer)
+  const count=Math.ceil(n*1.35)
+  for(let j=count-1;j>=0;j--){
+    const f=j/count,c=a.map((v,i)=>v+(b[i]-v)*f)
+    const color=green?(j?'#77ae82':'#ace0a1'):j?'hsl(344 100% '+(76-f*36)+'%)':'#ffb1b8'
+    row(g,c,j?7.3:(green?11:13),color,j?null:first,j?.085+.06*f:.025)
+  }
+}
+row(plant,[244,535,294,436,206,360,251,306],14,'#98c698','Volim te   Ti amo   Je t’aime   Volim te')
+petal([250,396,276,320,354,341,412,321],[250,396,320,410,374,393,412,321],5,true)
+petal([74,373,134,384,184,350,253,449],[74,373,117,455,171,466,253,449],5,true)
+petal([195,278,215,288,223,286,251,312],[195,278,214,306,213,303,251,312],3,true)
+petal([246,310,285,280,289,290,309,277],[246,310,268,309,302,299,309,277],3,true)
+k=0
+masks.length=0
+petal([106,118,92,12,217,9,292,52],[106,118,148,187,269,139,292,52],8)
+petal([204,74,291,-11,402,30,398,133],[204,74,259,173,375,213,398,133],8)
+petal([142,127,149,31,309,39,337,110],[142,127,214,178,278,162,337,110],6)
+petal([206,113,225,59,321,78,308,134],[206,113,233,130,280,185,308,134],4)
+petal([198,108,218,87,269,104,273,130],[198,108,197,144,236,163,273,130],3,false,'Volim te')
+petal([62,144,60,37,173,80,265,154],[62,144,109,245,206,247,265,154],8)
+petal([154,200,211,109,356,38,436,121],[154,200,306,222,413,252,436,121],9)
+petal([38,142,113,92,208,198,325,197],[38,142,71,262,198,342,325,197],8,false,'Volim te   Je t’aime   Ti amo   Te quiero')
+petal([146,250,276,247,351,108,464,145],[146,250,243,336,404,284,464,145],8,false,'I love you   Volim te   Te amo   Ich liebe dich')
+</script></html>
