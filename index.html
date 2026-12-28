@@ -118,4 +118,166 @@ petal([62,144,60,37,173,80,265,154],[62,144,109,245,206,247,265,154],8)
 petal([154,200,211,109,356,38,436,121],[154,200,306,222,413,252,436,121],9)
 petal([38,142,113,92,208,198,325,197],[38,142,71,262,198,342,325,197],8,false,'Volim te   Je t’aime   Ti amo   Te quiero')
 petal([146,250,276,247,351,108,464,145],[146,250,243,336,404,284,464,145],8,false,'I love you   Volim te   Te amo   Ich liebe dich')
+
+
+/* ===== TULIPANI I TRAVA ===== */
+
+const garden = el('g', {id:'garden'});
+flower.insertBefore(garden, plant);
+
+const gardenStyle = document.createElement('style');
+gardenStyle.textContent = `
+  .tulip {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: tulipSway 4s ease-in-out infinite alternate;
+  }
+
+  .grass {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: grassSway 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes tulipSway {
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(3deg); }
+  }
+
+  @keyframes grassSway {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    .tulip, .grass {
+      animation:none;
+    }
+  }
+`;
+document.head.appendChild(gardenStyle);
+
+
+/* TRAVA */
+
+for(let j = 0; j < 140; j++){
+
+  const x = 25 + Math.random()*450;
+  const y = 520 + Math.random()*22;
+  const h = 12 + Math.random()*43;
+  const bend = Math.random()*30-15;
+
+  const grass = el('path', {
+    d: `M ${x} ${y}
+        Q ${x+bend/2} ${y-h/2}
+          ${x+bend} ${y-h}`,
+
+    fill: 'none',
+    stroke: ['#315c38','#51865a',
+             '#75a66b','#294d32'][j%4],
+
+    'stroke-width': 0.7+Math.random()*1.8,
+    'stroke-linecap': 'round',
+    opacity: 0.45+Math.random()*0.5,
+    class: 'grass'
+  }, garden);
+
+  grass.style.animationDelay =
+    `-${Math.random()*4}s`;
+}
+
+
+/* FUNKCIJA ZA CRTANJE TULIPANA */
+
+function tulip(x,y,h,color,light){
+
+  const g = el('g',{
+    class:'tulip'
+  },garden);
+
+  g.style.animationDelay =
+    `-${Math.random()*4}s`;
+
+  const top = y-h;
+
+
+  el('path',{
+    d:`M ${x} ${y}
+       Q ${x-9} ${y-h/2} ${x} ${top}`,
+
+    fill:'none',
+    stroke:'#79ad75',
+    'stroke-width':2.8,
+    'stroke-linecap':'round'
+  },g);
+
+  el('path',{
+    d:`M ${x-3} ${y-12}
+       Q ${x-35} ${y-22} ${x-28} ${y-52}
+       Q ${x-5} ${y-39} ${x-3} ${y-12} Z`,
+
+    fill:'#42794a',
+    stroke:'#83b47a',
+    'stroke-width':0.6
+  },g);
+
+
+  el('path',{
+    d:`M ${x-3} ${y-20}
+       Q ${x+31} ${y-29} ${x+26} ${y-58}
+       Q ${x+4} ${y-45} ${x-3} ${y-20} Z`,
+
+    fill:'#548c55',
+    stroke:'#94c38a',
+    'stroke-width':0.6
+  },g);
+
+
+  el('path',{
+    d:`M ${x-17} ${top-30}
+       Q ${x-8} ${top-37} ${x} ${top-22}
+       Q ${x+8} ${top-37} ${x+17} ${top-30}
+       Q ${x+21} ${top+5} ${x} ${top+7}
+       Q ${x-21} ${top+5} ${x-17} ${top-30} Z`,
+
+    fill:color
+  },g);
+
+
+  el('path',{
+    d:`M ${x-17} ${top-30}
+       Q ${x+5} ${top-24} ${x+5} ${top+5}
+       Q ${x-22} ${top+7} ${x-17} ${top-30} Z`,
+
+    fill:light,
+    opacity:0.85
+  },g);
+
+
+  el('path',{
+    d:`M ${x+17} ${top-30}
+       Q ${x-5} ${top-24} ${x-5} ${top+5}
+       Q ${x+22} ${top+7} ${x+17} ${top-30} Z`,
+
+    fill:color,
+    stroke:light,
+    'stroke-width':0.7
+  },g);
+
+
+  g.style.filter =
+    `drop-shadow(0 0 4px ${color}55)`;
+}
+
+
+
+tulip(55,535,95,'#db497d','#ff9ab9');
+tulip(110,530,135,'#b644cb','#e5a0ff');
+tulip(165,540,70,'#e94358','#ff9c9c');
+
+
+tulip(335,540,80,'#f1b94c','#ffe6a1');
+tulip(390,530,135,'#db497d','#ff9ab9');
+tulip(445,535,100,'#e94358','#ff9c9c');
+
 </script></html>
